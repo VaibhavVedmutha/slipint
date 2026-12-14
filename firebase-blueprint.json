@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Shop profile and billing preferences for an authenticated shop owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the wholesale winter-wear shop on PDFs."
+        },
+        "shopSubtitle": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Address or tagline printed under the shop name on PDFs."
+        },
+        "currencySymbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "description": "Currency symbol used in bills (e.g. ₹ or $)."
+        },
+        "defaultShowSizeColumn": {
+          "type": "boolean",
+          "description": "Whether the optional Size column is shown even when empty."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "shopName",
+        "shopSubtitle",
+        "currencySymbol",
+        "defaultShowSizeColumn",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WriterProfile": {
+      "title": "WriterProfile",
+      "description": "Handwriting profile for a shop staff member who writes order slips.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Name of the person writing slips."
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Role or counter designation (e.g. Counter 1, Senior Sales)."
+        },
+        "styleNotes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Handwriting quirks and notation hints fed to the AI reader."
+        },
+        "slipsProcessed": {
+          "type": "number",
+          "description": "Count of slip pages processed for this writer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "role",
+        "styleNotes",
+        "slipsProcessed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HandwritingTerm": {
+      "title": "HandwritingTerm",
+      "description": "Learned mapping from raw handwritten shorthand to standardized wholesale text.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "writerId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional WriterProfile document ID, or empty string for shop-wide memory."
+        },
+        "writerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "rawText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Raw handwritten abbreviation or glyph sequence (e.g. Lds Cdg, Blzr)."
+        },
+        "normalizedValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Confirmed clean meaning (e.g. Ladies Cardigan, Blazer)."
+        },
+        "fieldType": {
+          "type": "string",
+          "enum": ["description", "size", "rate", "quantity"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "timesUsed": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "writerId",
+        "writerName",
+        "rawText",
+        "normalizedValue",
+        "fieldType",
+        "notes",
+        "timesUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WholesaleBill": {
+      "title": "WholesaleBill",
+      "description": "Multi-page wholesale winter-wear order slip converted to structured ledger totals.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "billNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "partyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "billDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "writerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "writerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "review", "finalized"]
+        },
+        "pageCount": {
+          "type": "number"
+        },
+        "totalItems": {
+          "type": "number"
+        },
+        "totalQuantity": {
+          "type": "number"
+        },
+        "grandTotalAmount": {
+          "type": "number"
+        },
+        "totalRateSum": {
+          "type": "number"
+        },
+        "unresolvedClarifications": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "billNumber",
+        "partyName",
+        "billDate",
+        "writerId",
+        "writerName",
+        "status",
+        "pageCount",
+        "totalItems",
+        "totalQuantity",
+        "grandTotalAmount",
+        "totalRateSum",
+        "unresolvedClarifications",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SlipPage": {
+      "title": "SlipPage",
+      "description": "A single handwritten slip page within a multi-page WholesaleBill.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "billId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pageNumber": {
+          "type": "number"
+        },
+        "headerText": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded array (max 100) of structured slip line items."
+        },
+        "clarifications": {
+          "type": "array",
+          "description": "Bounded array (max 30) of AI clarification prompts for this page."
+        },
+        "pageQuantity": {
+          "type": "number"
+        },
+        "pageAmount": {
+          "type": "number"
+        },
+        "pageRateSum": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "billId",
+        "pageNumber",
+        "headerText",
+        "items",
+        "clarifications",
+        "pageQuantity",
+        "pageAmount",
+        "pageRateSum",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Shop profile and preferences owned strictly by the authenticated user."
+    },
+    "/writers/{writerId}": {
+      "schema": { "$ref": "#/entities/WriterProfile" },
+      "description": "Staff handwriting profiles for multi-writer winter-wear slip recognition."
+    },
+    "/dictionaryEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/HandwritingTerm" },
+      "description": "Learned handwriting shorthand and correction dictionary entries."
+    },
+    "/bills/{billId}": {
+      "schema": { "$ref": "#/entities/WholesaleBill" },
+      "description": "Multi-page wholesale order bills with grand totals across all pages."
+    },
+    "/bills/{billId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/SlipPage" },
+      "description": "Individual slip pages with line items, clarifications, and page subtotals."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "LedgerSlip",
+  "description": "Convert handwritten wholesale winter-wear order slips into itemized multi-page PDF bills with continuous handwriting learning and AI clarification.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,11 +1,23 @@
-<div align="center">
+# LedgerSlip
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Tablet-first wholesale winter-wear handwritten slip-to-PDF web app (PWA).
 
-  <h1>Built with AI Studio</h2>
+## Setup
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a `.env` file from `.env.example` and set your Gemini API key:
+   ```env
+   GEMINI_API_KEY="your_api_key_here"
+   ```
+3. Run locally:
+   ```bash
+   npm run dev
+   ```
+4. Build for production:
+   ```bash
+   npm run build
+   npm start
+   ```
